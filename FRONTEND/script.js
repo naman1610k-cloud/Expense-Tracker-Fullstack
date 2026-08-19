@@ -16,7 +16,7 @@ const hideLoader = () => loaderOverlay.classList.remove("active");
 const getAllTransactions = async () => {
     showLoader();
     try {
-        const response = await fetch("http://localhost:3000/transaction");
+        const response = await fetch("https://expense-tracker-fullstack-z6b9.onrender.com/transaction");
         const data = await response.json();
 
         allTransactions = data.transactions || [];
@@ -87,7 +87,7 @@ form.addEventListener("submit", async (e) => {
 
     showLoader();
     try {
-        const res = await fetch("http://localhost:3000/transaction", {
+        const res = await fetch("https://expense-tracker-fullstack-z6b9.onrender.com/transaction", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -131,7 +131,7 @@ historyContainer.addEventListener("click", async (e) => {
     if (target.classList.contains("delete-btn")) {
         showLoader();
         try {
-            const res = await fetch(`http://localhost:3000/transaction/${id}`, {
+            const res = await fetch(`https://expense-tracker-fullstack-z6b9.onrender.com/transaction/${id}`, {
                 method: "DELETE"
             });
 
@@ -154,7 +154,7 @@ historyContainer.addEventListener("click", async (e) => {
         if (newTitle && newAmount) {
             showLoader();
             try {
-                const res = await fetch(`http://localhost:3000/transaction/${id}`, {
+                const res = await fetch(`https://expense-tracker-fullstack-z6b9.onrender.com/transaction/${id}`, {
                     method: "PATCH",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
