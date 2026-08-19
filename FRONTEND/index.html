@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Fullscreen Overlay Loader -->
+    <div id="loader-overlay" class="loader-overlay">
+        <div class="custom-loader">
+            <div class="spinner-ring"></div>
+            <div class="pulse-core"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Expense Tracker</h1>
+
+        <div class="totalBalance-container">
+            <h4>Total Balance</h4>
+            <span id="Balance-data">₹0</span>
+        </div>
+
+        <div class="cards">
+            <div class="income">
+                <h3>Total Income</h3>
+                <h1 id="income-data">₹0</h1>
+            </div>
+
+            <div class="expense">
+                <h3>Total Expense</h3>
+                <h1 id="expense-data">₹0</h1>
+            </div>
+        </div>
+
+        <form id="transaction-form">
+            <h2>Add Transaction</h2>
+            <input type="text" name="title" id="title-input" placeholder="Enter Title..." required>
+            <input type="number" name="amount" id="amount-input" placeholder="Enter Amount..." required min="1">
+            
+            <div class="last-field">
+                <select name="dropdown" id="expe-inc">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+                <button type="submit" id="btn">Add Transaction</button>
+            </div>
+        </form>
+
+        <div class="history">
+            <div class="title-filter">
+                <h2>History</h2>
+                <select id="expe-inc-filter">
+                    <option value="all">All</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+            <div id="historycontainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
